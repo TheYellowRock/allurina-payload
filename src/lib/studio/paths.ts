@@ -9,6 +9,7 @@ export const STUDIO_PATHS = {
   clients: "/studio/clients",
   abandonedLeads: "/studio/paniers-abandonnes",
   promotions: "/studio/promotions",
+  retention: "/studio/retention",
 } as const
 
 export function studioProductPath(id: number | string): string {
