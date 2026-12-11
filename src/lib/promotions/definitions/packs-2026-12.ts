@@ -119,15 +119,33 @@ export const packs202612: PromoDefinition = {
   topBar: `Pack ${HERO_PACK.qty} châles : ${HERO_PACK.price} DH · Livraison offerte`,
   banner: {
     subline: "Paiement à la livraison partout au Maroc",
-    chips: PACKS.map((p) => ({
-      value: p.price,
-      unit: "DH",
-      label: `${p.qty} châles · livraison offerte`,
-      highlight: p.qty === HERO_PACK.qty || p.qty === TOP_PACK.qty,
-      featured: p.qty === HERO_PACK.qty,
-      badge: p.qty === HERO_PACK.qty ? "Offre du moment" : p.name,
-    })),
-    footnote: `Châle en plus : ${PACKS.map((p) => `${p.extraItemPrice} DH dès ${p.qty}`).join(" · ")}`,
+    // The Gold Pack leads with its per-châle price (600/10 = 60) — a small number sells
+    // the big pack better than the big total. No footnote about extra-item prices: the
+    // cart does that steering; the banner stays three clean numbers.
+    chips: [
+      {
+        value: HERO_PACK.price,
+        unit: "DH",
+        label: `${HERO_PACK.qty} châles · livraison offerte`,
+        highlight: true,
+        featured: true,
+        badge: "Offre du moment",
+      },
+      ...PACKS.slice(1, -1).map((p) => ({
+        value: p.price,
+        unit: "DH",
+        label: `${p.qty} châles · livraison offerte`,
+      })),
+      {
+        value: TOP_PACK.price / TOP_PACK.qty,
+        unit: "DH / châle",
+        label: `${TOP_PACK.qty} châles · livraison offerte`,
+        tone: "red" as const,
+        highlight: true,
+        badge: TOP_PACK.name,
+      },
+    ],
+    footnote: "Plus tu en prends, moins tu paies",
   },
   cart: {
     milestones: PACKS.map((p) => ({
