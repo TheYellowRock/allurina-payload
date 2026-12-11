@@ -9,7 +9,8 @@
     "lint": "eslint",
     "seed": "jiti scripts/seed.ts",
     "migrate": "jiti scripts/payload-migrate.ts",
-    "test:retention": "node --import jiti/register --test src/lib/retention/__tests__/metrics.test.ts src/lib/retention/__tests__/selection.test.ts src/lib/retention/__tests__/lifecycle.test.ts"
+    "test:retention": "node --import jiti/register --test src/lib/retention/__tests__/metrics.test.ts src/lib/retention/__tests__/selection.test.ts src/lib/retention/__tests__/lifecycle.test.ts",
+    "test:promotions": "node --import jiti/register --test src/lib/promotions/__tests__/packs-2026-12.test.ts"
   },
   "dependencies": {
     "@next/third-parties": "^16.2.6",

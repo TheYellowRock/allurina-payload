@@ -1,6 +1,7 @@
 import { cartRules202609 } from "./definitions/cart-rules-2026-09"
 import { freeDelivery250202610 } from "./definitions/free-delivery-250-2026-10"
 import { packs202609 } from "./definitions/packs-2026-09"
+import { packs202612 } from "./definitions/packs-2026-12"
 import { tiers202608 } from "./definitions/tiers-2026-08"
 import type { PromoDefinition } from "./types"
 
@@ -12,6 +13,7 @@ export const PROMO_REGISTRY: Record<string, PromoDefinition> = {
   [tiers202608.id]: tiers202608,
   [cartRules202609.id]: cartRules202609,
   [packs202609.id]: packs202609,
+  [packs202612.id]: packs202612,
   [freeDelivery250202610.id]: freeDelivery250202610,
 }
 
